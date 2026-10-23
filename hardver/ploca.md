@@ -36,6 +36,18 @@ Ovo je predlog za crtanje; ništa još nije probano na panelu.
 | C2–C4 | 330 nF na ulazu, 100 nF + 100 µF na izlazu 7805 | |
 | D1 | B5819W (Schottky) | 5 V → pin 5V DevKit-a; USB sa računara ne napaja ostatak ploče |
 
+### Masa i smetnje (za crtanje)
+
+Najveći izvor smetnji nije regulator, nego impulsi struje reda (do ~1,2 A,
+800 puta u sekundi) kroz +9V i GND.
+
+- Široke staze (≥ 2 mm) za +9V od J1 do J3 i za povratnu masu sa J2/J1.
+- Masa u zvezdu: struja LED-ova se vraća direktno do J1 i C1, a ne kroz masu
+  ispod ESP32 i bafera. Logička masa se sa njom spaja u jednoj tački kod C1.
+- C1 (1000 µF) što bliže J3, pa tek onda 7805 — on svojim PSRR-om guši
+  ostatak propada na 9 V.
+- 100 nF uz svaki čip, uz sam pin napajanja.
+
 ## ESP32
 
 ESP32 DevKitC (38 pinova, WROOM-32) u ženskim letvicama.
