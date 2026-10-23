@@ -16,7 +16,7 @@ Ovo je predlog za crtanje; ništa još nije probano na panelu.
 
 ```
  9 V ─► J1 ─► Q1 (zaštita od obrnutog polariteta) ─► +9V ──┬─► C1 1000 µF
-                                                            ├─► U1 buck 9→5 V ─► +5V ─► D1 ─► ESP32 5V
+                                                            ├─► U1 7805 ─► +5V ─► D1 ─► ESP32 5V
                                                             └─► J3 kolektori 2N6388
 
  ESP32 ─ SPI CLK/MOSI, RESET ─► U2 74AHCT125 (5 V) ─► J2 modul (+5V, GND, DATA, CLK, RESET)
@@ -32,7 +32,8 @@ Ovo je predlog za crtanje; ništa još nije probano na panelu.
 | F1 | PTC osigurač 2 A (1812) | |
 | Q1 | AO3407A (P-MOSFET, −30 V, Vgs ±20 V) | zaštita od obrnutog polariteta, bez pada napona kao kod diode — bitno jer na modulu nema otpornika za LED |
 | C1 | 1000 µF / 16 V elektrolit + 100 nF | impulsi reda do ~1,2 A |
-| U1 | mini buck modul 9 → 5 V (MP1584EN, podesiv) ili AP63205WU na ploči | samo za logiku, ~0,5 A |
+| U1 | 7805 (TO-220) + mali hladnjak ili veća bakarna površina | samo logika: ESP32 ~150–200 mA prosečno (WiFi impulsi do ~0,5 A traju kratko), 4015 i bafer zanemarljivo → (9−5) V × 0,2 A ≈ 0,8 W, pri 10 V ~1,2 W. Isto kao original. |
+| C2–C4 | 330 nF na ulazu, 100 nF + 100 µF na izlazu 7805 | |
 | D1 | B5819W (Schottky) | 5 V → pin 5V DevKit-a; USB sa računara ne napaja ostatak ploče |
 
 ## ESP32
@@ -63,7 +64,7 @@ MC14015 na modulu radi na **5 V** (izmerio korisnik: pin 16 je na izlazu
   ceo panel).
 - 100 nF uz VCC.
 - Pin +5V na J2 napaja 4015 na modulima — stari 7805 je bio na logičkoj
-  ploči, pa sada to radi naš buck (struja je mala, CMOS).
+  ploči, pa sada to radi naš 7805 (U1; struja je mala, CMOS).
 
 ## Redovi — 74HCT245 (U3) + postojeći 2N6388
 

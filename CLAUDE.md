@@ -94,7 +94,7 @@ Python/ImageMagick nisu instalirani. Slike koje stignu u chat su smanjene na
 - **MC14015 radi na 5 V** (2026-10-23, korisnik: pin 16 je na izlazu
   7805). Taj 7805 je na logičkoj ploči i jedini je regulator, pa je i
   CDP1852 (koji je vukao baze redova) bio na 5 V — korisnik potvrdio. Novu
-  ploču +5V na konektoru modula napaja naš buck.
+  ploču +5V na konektoru modula napaja naš 7805.
 
 **Ulaz modula — odluka korisnika:** raspored 5 žica se ne istražuje unapred.
 Na novoj ploči je 5-pinski konektor +5V / GND / DATA / CLK / RESET, a
@@ -114,9 +114,9 @@ Predlog za novu ploču (dok merenja ne potvrde):
   glavni prekidač. **Baze ne vući na 9 V.** (Ranije ideje — N-MOSFET na
   minus strani i ULN2803 sa pull-up-om na 9 V — su pogrešne.)
 - Napajanje: 9 V ulaz; LED struja ide direktno sa 9 V kroz BC212. Logika
-  preko buck regulatora 9 → 5 V (ne LDO: 9 → 3,3 V pri ~0,5 A za WiFi je
-  ~3 W toplote), ESP32 DevKit na 5 V, Schottky dioda da USB ne napaja 9 V
-  granu.
+  preko **7805** kao u originalu (odluka korisnika; ~0,2 A prosečno → ~1 W,
+  mali hladnjak), ESP32 DevKit na 5 V (njegov LDO daje 3,3 V), Schottky
+  dioda da USB ne napaja 9 V granu.
 - Pre pomeranja reda kroz 4015 ugasiti sve redove (nema latch-a).
 
 **Odluka korisnika — nova PCB:** stara MCU ploča se izbacuje cela. Nova ploča
